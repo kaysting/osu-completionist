@@ -3,7 +3,7 @@ module.exports = {
     apps: [
         {
             name: 'oc-web',
-            script: 'npm',
+            script: './apps/web/index.js',
             args: 'run webserver',
             cwd: './',
             watch: [...globalWatch, 'apps/web/index.js', 'apps/web/routes'],
@@ -11,7 +11,7 @@ module.exports = {
         },
         {
             name: 'oc-updater',
-            script: 'npm',
+            script: './apps/updater/index.js',
             args: 'run updater',
             cwd: './',
             watch: [...globalWatch, 'apps/updater']
