@@ -33,7 +33,7 @@ Note that the intent of these instructions is NOT to teach you how to run your o
     2. Run `npm run maintain -- importmaps` to read the dump and fetch map data from the osu! API (this will take a few hours)
 9. Start the processes
     - **Recommended:** Install [PM2](https://pm2.io/) with `npm i -g pm2` and then run `pm2 start` to start both the webserver and updater in the background
-    - If you choose to forgo PM2, you can start each process using `npm start webserver` or `npm start updater`
+    - If you choose to forgo PM2, you can start each process using `npm run webserver` or `npm run updater`
 
 **If you need user authentication working:**
 

@@ -20,11 +20,20 @@
                 loading="lazy" />
             <div class="coverDimming p-absolute w-full h-full"></div>
             <div class="text p-relative">
-                <div
-                    class="title overflow-hidden text-ellipsis nowrap"
-                    title="<%= beatmap.beatmapset.title %>"
-                    data-tooltip-overflow="true">
-                    <%= beatmap.beatmapset.title %>
+                <div class="flex textRow align-center">
+                    <div
+                        class="title overflow-hidden text-ellipsis nowrap flex-grow"
+                        title="<%= beatmap.beatmapset.title %>"
+                        data-tooltip-overflow="true">
+                        <%= beatmap.beatmapset.title %>
+                    </div>
+                    <div
+                        class="btn text little nowrap"
+                        target="_blank"
+                        title="Copy beatmap id: <%= beatmap.id %>"
+                        onclick="copyText(<%= beatmap.id %>)">
+                        <div class="icon">content_copy</div>
+                    </div>
                 </div>
                 <div
                     class="artist overflow-hidden text-ellipsis nowrap"
@@ -41,6 +50,12 @@
                         class="stats overflow-hidden text-ellipsis nowrap flex-no-shrink"
                         title="<%= utils.getPlaytimeTooltip(beatmap.duration_secs) %>">
                         <span class="cxp"><%= beatmap.xp %> cxp</span>
+                    </span>
+                    <span>•</span>
+                    <span
+                        class="stats overflow-hidden text-ellipsis nowrap flex-no-shrink"
+                        title="<%= utils.capitalize(beatmap.status) %> at <%= utils.formatDate(beatmap.beatmapset.time_ranked, true, true) %>">
+                        <span class="date-ranked"><%= utils.formatDate(beatmap.beatmapset.time_ranked) %></span>
                     </span>
                 </div>
             </div>

@@ -305,6 +305,34 @@ const initCustomTooltips = () => {
         },
         { capture: true, passive: true }
     );
+
+    // More conditions to hide tooltip when it behaves annoyingly
+    // by maridat47
+    window.addEventListener('click', e => {
+        const target = e.target.closest('[data-tooltip]');
+        if (target && target !== currentTarget) {
+            tooltip.classList.remove('visible');
+
+            // 3. CLEAN UP POPOVER
+            // Wait for CSS transition (opacity) to finish before removing from DOM
+            setTimeout(() => {
+                if (!tooltip.classList.contains('visible')) {
+                    tooltip.hidePopover();
+                }
+            }, 200);
+
+            currentTarget = null;
+        }
+    });
+
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && tooltip.classList.contains('visible')) {
+                tooltip.classList.remove('visible');
+                tooltip.hidePopover();
+                currentTarget = null;
+            }
+        }
+    );
 };
 
 // Handle image load states

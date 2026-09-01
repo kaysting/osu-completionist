@@ -542,6 +542,12 @@ img {
     padding: 0px 8px;
 }
 
+.btn.little {
+    height: 20px;
+    font-size: 12px;
+    padding: 0px 4px;
+}
+
 .btn.small .icon {
     --size: 16px;
 }

@@ -223,12 +223,10 @@
                         <a href="/privacy">Privacy Policy</a>
                         <br />
                         Running commit
-                        <a
-                            href="https://github.com/kaysting/osucomplete/commit/<%= locals?.git?.hash %>"
+                        <a href="https://github.com/kaysting/osucomplete/commit/<%= locals?.git?.hash %>"
                             target="_blank"
                             rel="noopener noreferrer">
-                            <%= locals?.git?.hash %>
-                        </a>
+                            <%= locals?.git?.hash %></a>
                         deployed <%= dayjs(locals?.git?.date).utc().format('YYYY-MM-DD HH:mm:ss [UTC]') %>
                     </p>
                 </footer>

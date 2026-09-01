@@ -9,7 +9,11 @@
     </div>
     <div class="stat big flex col">
         <div class="key">completion xp</div>
-        <div class="value"><%= n(stats.xp) %></div>
+        <div
+            class="value"
+            title="Completion XP (cxp) is the length of all completed maps (nomod) divided by 10">
+            <%= n(stats.xp) %>
+        </div>
     </div>
     <div class="stat big flex col">
         <div class="key">% completed</div>

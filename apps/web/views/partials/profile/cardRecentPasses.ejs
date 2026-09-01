@@ -31,8 +31,10 @@
             safelyRunOnLoad(loadMonthlyGraph);
         </script>
     </div>
-    <div>
-        <h2 class="header">recent passes (<%= n(recentPasses.length) %> in the past 24 hours)</h2>
+    <% const recentXp = recentPasses.reduce((sum, pass) => sum + pass.beatmap.xp, 0)
+    const recentLength = recentPasses.reduce((sum, pass) => sum + pass.beatmap.duration_secs, 0) %>
+    <div class="flex gap-16 justify-left flex-wrap">
+        <h2 class="header" title="Total time: <%= recentLength %> seconds\n(<%= utils.secsToDuration(recentLength) %>)">recent 24 hours (<%= n(recentPasses.length) %> passes for <%= n(recentXp) %> cxp)</h2>
     </div>
     <div class="beatmapNarrowContainer flex col gap-2">
         <% if (recentPasses.length === 0) { %>
